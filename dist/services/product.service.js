@@ -8,6 +8,12 @@ const prisma_1 = __importDefault(require("../config/prisma"));
 const client_1 = require("@prisma/client");
 const createProduct = async (vendorId, productName, price, qtyAvailable, description, picture) => {
     const status = qtyAvailable === 0 ? "not in stock" : "in stock";
+    const vendor = await prisma_1.default.user.findUnique({
+        where: { id: vendorId },
+    });
+    if (!vendor) {
+        throw new Error("Vendor not found — cannot create product");
+    }
     return await prisma_1.default.product.create({
         data: {
             productName,
@@ -62,6 +68,7 @@ const getAllProducts = async () => {
         },
         orderBy: { createdAt: "desc" },
         include: {
+            //  vendor : true
             vendor: {
                 include: {
                     vendorOnboarding: true,
@@ -93,7 +100,8 @@ const getAllProducts = async () => {
                     receivedMessages: true,
                 },
             },
-        },
+            // select: { id: true, vendorId: true },
+        }
     });
 };
 exports.getAllProducts = getAllProducts;

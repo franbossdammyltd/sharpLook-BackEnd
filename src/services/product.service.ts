@@ -2,6 +2,8 @@ import prisma from "../config/prisma"
 import uploadToCloudinary  from "../utils/cloudinary"
 
 import { ApprovalStatus } from "@prisma/client";
+
+
 export const createProduct = async (
   vendorId: string,
   productName: string,
@@ -12,8 +14,16 @@ export const createProduct = async (
 ) => {
   const status = qtyAvailable === 0 ? "not in stock" : "in stock"
 
+  const vendor = await prisma.user.findUnique({
+    where: { id: vendorId },
+  });
+
+    if (!vendor) {
+    throw new Error("Vendor not found — cannot create product");
+  }
   return await prisma.product.create({
     data: {
+      
       productName,
       price,
       qtyAvailable,
@@ -71,6 +81,7 @@ export const getAllProducts = async () => {
     },
     orderBy: { createdAt: "desc" },
     include: {
+      //  vendor : true
       vendor: {
         include: {
           vendorOnboarding: true,
@@ -102,8 +113,10 @@ export const getAllProducts = async () => {
           receivedMessages: true,
         },
       },
-    },
-  });
+ 
+  // select: { id: true, vendorId: true },
+}})
+  
 };
 
 // new getAllProductsRatingsService

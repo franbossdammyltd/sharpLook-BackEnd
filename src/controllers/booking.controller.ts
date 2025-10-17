@@ -12,6 +12,8 @@ import prisma from "../config/prisma";
 import { pushNotificationService } from "../services/pushNotifications.service";
 import { notifyUser } from "../helpers/notifyUser.helper"; 
 import { io } from "../server"; // your Socket.io instance
+
+
 export const bookVendor = async (req: Request, res: Response) => {
   const {
     vendorId,

@@ -9,6 +9,7 @@ const cloudinary_1 = __importDefault(require("../utils/cloudinary"));
 const product_service_2 = require("../services/product.service");
 const client_1 = require("@prisma/client");
 const addProduct = async (req, res) => {
+    // check if vendor exists
     const { productName, description } = req.body;
     const price = parseFloat(req.body.price);
     const qtyAvailable = parseInt(req.body.qtyAvailable);
@@ -16,6 +17,13 @@ const addProduct = async (req, res) => {
         return res.status(400).json({
             success: false,
             message: "Product name, price, and quantity are required and must be valid"
+        });
+    }
+    // Check if authenticated user (vendor)
+    if (!req.user || !req.user.id) {
+        return res.status(401).json({
+            success: false,
+            message: "Unauthorized: Please log in as a vendor",
         });
     }
     if (!req.file) {

@@ -31,7 +31,6 @@ export const addVendorService = async (
 
 export const getVendorServices = async (userId: string) => {
  
-  
   return await prisma.vendorService.findMany({
     where: { userId },
     orderBy: { createdAt: "desc" },

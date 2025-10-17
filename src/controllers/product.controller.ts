@@ -6,6 +6,8 @@ import { Prisma } from "@prisma/client";
 
 
 export const addProduct = async (req: Request, res: Response) => {
+  // check if vendor exists
+  
   const { productName, description } = req.body;
   const price = parseFloat(req.body.price);
   const qtyAvailable = parseInt(req.body.qtyAvailable);
@@ -14,6 +16,14 @@ export const addProduct = async (req: Request, res: Response) => {
     return res.status(400).json({
       success: false,
       message: "Product name, price, and quantity are required and must be valid"
+    });
+  }
+
+      // Check if authenticated user (vendor)
+  if (!req.user || !req.user.id) {
+    return res.status(401).json({
+      success: false,
+      message: "Unauthorized: Please log in as a vendor",
     });
   }
 

@@ -3,8 +3,16 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.editMessage = exports.deleteMessage = exports.getVendorChatPreviews = exports.getClientChatPreviews = exports.getChatPreviews = exports.getVendorChatList = exports.getClientChatList = exports.getChatListForUser = exports.countUnreadMessages = exports.toggleMessageLike = exports.markMessagesAsRead = exports.getMessagesByRoomId = exports.saveMessage = void 0;
+exports.editMessage = exports.deleteMessage = exports.getVendorChatPreviews = exports.getClientChatPreviews = exports.getChatPreviews = exports.getVendorChatList = exports.getClientChatList = exports.getChatListForUser = exports.countUnreadMessages = exports.toggleMessageLike = exports.markMessagesAsRead = exports.getMessagesByRoomId = exports.saveMessage = exports.checkReceiver = exports.checkSender = void 0;
 const prisma_1 = __importDefault(require("../config/prisma"));
+const checkSender = async (senderId) => {
+    return await prisma_1.default.user.findUnique({ where: { id: senderId } });
+};
+exports.checkSender = checkSender;
+const checkReceiver = async (receiverId) => {
+    return await prisma_1.default.user.findUnique({ where: { id: receiverId } });
+};
+exports.checkReceiver = checkReceiver;
 const saveMessage = async (senderId, receiverId, roomId, message) => {
     return await prisma_1.default.message.create({
         data: {

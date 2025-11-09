@@ -50,6 +50,15 @@ const sendMessageController = async (req, res) => {
         }
         // save message to database
         // const savedMessage = await saveMessage(senderId, receiverId, roomId, message);
+        // Check if sender and receiver exist
+        const sender = await (0, message_service_1.checkSender)(senderId);
+        const receiver = await (0, message_service_1.checkReceiver)(receiverId);
+        if (!sender || !receiver) {
+            return res.status(400).json({
+                success: false,
+                message: `Invalid user(s). ${!sender ? "Sender" : ""} ${!receiver ? "Receiver" : ""} does not exist`,
+            });
+        }
         const newMessage = await (0, message_service_1.saveMessage)(senderId, receiverId, roomId, message);
         // send push notification to receiver
         // await pushNotificationService.sendPushNotification(

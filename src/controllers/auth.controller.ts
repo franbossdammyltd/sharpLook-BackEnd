@@ -100,9 +100,6 @@ export const register = async (req: Request, res: Response) => {
   });
 };
 
-
-
-
 export const login = async (req: Request, res: Response) => {
   const { email: rawEmail, password } = req.body;
   console.log("➡️ Login attempt:", rawEmail);
@@ -189,7 +186,7 @@ export const requestReset = async (req: Request, res: Response) => {
 
     return res.status(200).json({
       success: true,
-      message: "Reset token sent to your email",
+      message: "A 6-digit code has been sent to your email to reset your password.",
     });
   } catch (err: any) {
     console.error("❌ Password reset request failed:", err.message);
@@ -283,8 +280,6 @@ export const verifyOtp = async (req: Request, res: Response) => {
     });
   }
 };
-
-
 
 
 

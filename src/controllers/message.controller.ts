@@ -14,11 +14,15 @@ import {
   getVendorChatPreviews,
   deleteMessage,
   editMessage,
+  checkSender,
+  checkReceiver
+  
 } from "../services/message.service"
 import { pushNotificationService } from "../services/pushNotifications.service";
 import { success } from "zod";
 // import { NotificationService } from "../services/NotificationService";
 import * as notifictionService from "../services/notification.service"
+
 
 // save message
 export const sendMessageController = async (req: Request, res: Response) => {
@@ -35,6 +39,17 @@ export const sendMessageController = async (req: Request, res: Response) => {
 
     // save message to database
     // const savedMessage = await saveMessage(senderId, receiverId, roomId, message);
+
+      // Check if sender and receiver exist
+    const sender = await checkSender(senderId);
+    const receiver = await checkReceiver(receiverId);
+
+    if (!sender || !receiver) {
+      return res.status(400).json({
+        success: false,
+        message: `Invalid user(s). ${!sender ? "Sender" : ""} ${!receiver ? "Receiver" : ""} does not exist`,
+      });
+    }
 
      const newMessage = await saveMessage(
       senderId,

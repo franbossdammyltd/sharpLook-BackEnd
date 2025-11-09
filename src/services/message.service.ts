@@ -1,5 +1,19 @@
 import prisma from "../config/prisma";
 
+
+export const checkSender = async (
+  senderId: string
+) => {
+  return await prisma.user.findUnique({ where: { id: senderId } });
+};
+
+export const checkReceiver = async (
+  receiverId: string
+) => {
+  return await prisma.user.findUnique({ where: { id: receiverId } });
+};
+
+
 export const saveMessage = async (
   senderId: string,
   receiverId: string,
